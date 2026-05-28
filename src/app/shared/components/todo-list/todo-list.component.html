@@ -1,0 +1,28 @@
+<div class="card" *ngIf="getTodosArr.length > 0; else noTodo">
+    <div class="card-header">
+        <h2 class="m-0">Todo List</h2>
+    </div>
+    <div class="card-body">
+        <ul class="list-group">
+            <li class="list-group-item d-flex justify-content-between align-items-center"
+             *ngFor="let todo of getTodosArr; trackBy: trackByTodo">
+                <strong>{{todo.todoItem}}</strong>
+                <div>
+                    <button
+                    (click)="onEditTodo(todo)"
+                     mat-mini-fab color="primary" class="mr-2">
+                        <mat-icon>edit</mat-icon>
+                    </button>
+                    <button
+                    (click)="onRemoveTodo(todo.todoID)"
+                     mat-mini-fab color="warn">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+<ng-template #noTodo>
+    <p class="alert alert-primary">No Todo Added Yet!!!</p>
+</ng-template>
